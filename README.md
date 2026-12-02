@@ -1,4 +1,3 @@
 ```bash
-dotnet clean -c Release
-dotnet pack -c Release
+rm -rf bin obj 'obj\Debug' && dotnet pack -c Release
 ```
