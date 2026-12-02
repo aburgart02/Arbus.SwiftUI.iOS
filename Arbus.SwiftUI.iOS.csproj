@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0-ios</TargetFramework>
+        <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+        <IsBindingProject>true</IsBindingProject>
+        <Version>1.0.0</Version>
+        <PackageOutputPath>$(MSBuildProjectDirectory)/bin/packages</PackageOutputPath>
+        <NativeBuildDir>$(BaseIntermediateOutputPath)$(Configuration)/native</NativeBuildDir>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ObjcBindingApiDefinition Include="ApiDefinition.cs" />
+        <NativeReference Include="$(NativeBuildDir)/NumericText.xcframework">
+            <Kind>Static</Kind>
+            <ForceLoad>true</ForceLoad>
+            <LinkWithSwiftSystemLibraries>true</LinkWithSwiftSystemLibraries>
+        </NativeReference>
+    </ItemGroup>
+
+    <Target Name="BuildSwiftLibrary" BeforeTargets="PrepareForBuild"
+            Inputs="native/NumericText.swift;native/build.sh"
+            Outputs="$(NativeBuildDir)/NumericText.xcframework/Info.plist">
+        <Exec IgnoreStandardErrorWarningFormat="true" Command="bash native/build.sh &quot;$(NativeBuildDir)&quot;" />
+        <Delete Files="$(BindingResourcePath).stamp" />
+    </Target>
+</Project>
